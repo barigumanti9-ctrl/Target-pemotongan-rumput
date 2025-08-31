@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Kalkulator Pemotongan Rumput</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container {
+      background: #fff;
+      padding: 20px 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      max-width: 400px;
+      width: 100%;
+    }
+    h2 {
+      text-align: center;
+      color: #2c3e50;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 12px;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 4px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      width: 100%;
+      margin-top: 16px;
+      padding: 10px;
+      background: #3498db;
+      border: none;
+      border-radius: 6px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #2980b9;
+    }
+    .result {
+      margin-top: 20px;
+      padding: 12px;
+      background: #ecf0f1;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Kalkulator Pemotongan Rumput</h2>
+    <label>Jumlah Pekerja:</label>
+    <input type="number" id="pekerja" placeholder="contoh: 4">
+
+    <label>Luas Lahan (m²):</label>
+    <input type="number" id="luas" placeholder="contoh: 30000">
+
+    <label>Hasil per Orang (m²/hari):</label>
+    <input type="number" id="hasil" placeholder="contoh: 500">
+
+    <button onclick="hitung()">Hitung Hari Kerja</button>
+
+    <div class="result" id="output">Hasil perhitungan akan muncul di sini</div>
+  </div>
+
+  <script>
+    function hitung() {
+      let pekerja = parseFloat(document.getElementById("pekerja").value);
+      let luas = parseFloat(document.getElementById("luas").value);
+      let hasil = parseFloat(document.getElementById("hasil").value);
+
+      if (isNaN(pekerja) || isNaN(luas) || isNaN(hasil) || pekerja <= 0 || hasil <= 0) {
+        document.getElementById("output").innerHTML = "Mohon isi semua input dengan benar!";
+        return;
+      }
+
+      // Output per hari semua pekerja
+      let outputHarian = pekerja * hasil; // dalam m²
+
+      // Lama hari kerja
+      let hari = Math.ceil(luas / outputHarian);
+
+      document.getElementById("output").innerHTML = `
+        Luas lahan: <b>${luas.toLocaleString()} m²</b><br>
+        Jumlah pekerja: <b>${pekerja}</b><br>
+        Hasil per orang: <b>${hasil} m²/hari</b><br><br>
+        ➝ Estimasi selesai: <b>${hari} hari kerja</b><br>
+      `;
+    }
+  </script>
+</body>
+</html>
